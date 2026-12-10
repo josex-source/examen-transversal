@@ -1,15 +1,15 @@
 package Model;
 
-public class Cliente {
+public class Invocador {
     private String idCliente;
     private String nombre;
     private String telefono;
     private String correo;
 
-    public Cliente() {
+    public Invocador() {
     }
 
-    public Cliente(String idCliente, String nombre, String telefono, String correo) throws TallerException {
+    public Invocador(String idCliente, String nombre, String telefono, String correo) throws HextechException {
         setIdCliente(idCliente);
         setNombre(nombre);
         setTelefono(telefono);
@@ -20,9 +20,9 @@ public class Cliente {
         return idCliente;
     }
 
-    public void setIdCliente(String idCliente) throws TallerException {
+    public void setIdCliente(String idCliente) throws HextechException {
         if (idCliente == null || idCliente.trim().isEmpty()) {
-            throw new TallerException("El ID o RUT del cliente no puede estar vacío.");
+            throw new HextechException("El ID o RUT del cliente no puede estar vacío.");
         }
         this.idCliente = idCliente.trim();
     }
@@ -31,9 +31,9 @@ public class Cliente {
         return nombre;
     }
 
-    public void setNombre(String nombre) throws TallerException {
+    public void setNombre(String nombre) throws HextechException {
         if (nombre == null || nombre.trim().length() < 2) {
-            throw new TallerException("El nombre del cliente debe tener al menos 2 caracteres.");
+            throw new HextechException("El nombre del cliente debe tener al menos 2 caracteres.");
         }
         this.nombre = nombre.trim();
     }
@@ -42,9 +42,9 @@ public class Cliente {
         return telefono;
     }
 
-    public void setTelefono(String telefono) throws TallerException {
+    public void setTelefono(String telefono) throws HextechException {
         if (telefono == null || telefono.trim().length() < 7) {
-            throw new TallerException("Ingrese un teléfono válido de al menos 7 dígitos.");
+            throw new HextechException("Ingrese un teléfono válido de al menos 7 dígitos.");
         }
         this.telefono = telefono.trim();
     }
@@ -53,9 +53,9 @@ public class Cliente {
         return correo;
     }
 
-    public void setCorreo(String correo) throws TallerException {
+    public void setCorreo(String correo) throws HextechException {
         if (correo == null || !correo.contains("@") || !correo.contains(".")) {
-            throw new TallerException("Ingrese un correo electrónico válido (debe contener '@' y '.').");
+            throw new HextechException("Ingrese un correo electrónico válido (debe contener '@' y '.').");
         }
         this.correo = correo.trim();
     }

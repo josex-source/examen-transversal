@@ -1,15 +1,15 @@
 package Model;
 
-public class ReparacionHardware extends OrdenReparacion {
+public class ReparacionNucleo extends OrdenHextech {
     private boolean requiereRepuesto;
     private int cantidadPiezas;
 
-    public ReparacionHardware() {
+    public ReparacionNucleo() {
         super();
     }
 
-    public ReparacionHardware(String codigoOrden, String descripcionFalla, double costoBase, Cliente cliente,
-                              boolean requiereRepuesto, int cantidadPiezas) throws TallerException {
+    public ReparacionNucleo(String codigoOrden, String descripcionFalla, double costoBase, Invocador cliente,
+                            boolean requiereRepuesto, int cantidadPiezas) throws HextechException {
         super(codigoOrden, descripcionFalla, costoBase, cliente);
         setRequiereRepuesto(requiereRepuesto);
         setCantidadPiezas(cantidadPiezas);
@@ -27,12 +27,12 @@ public class ReparacionHardware extends OrdenReparacion {
         return cantidadPiezas;
     }
 
-    public void setCantidadPiezas(int cantidadPiezas) throws TallerException {
+    public void setCantidadPiezas(int cantidadPiezas) throws HextechException {
         if (cantidadPiezas < 0 || cantidadPiezas > 20) {
-            throw new TallerException("La cantidad de piezas debe estar entre 0 y 20.");
+            throw new HextechException("La cantidad de piezas debe estar entre 0 y 20.");
         }
         if (requiereRepuesto && cantidadPiezas == 0) {
-            throw new TallerException("Si requiere repuesto, la cantidad de piezas debe ser mayor a 0.");
+            throw new HextechException("Si requiere repuesto, la cantidad de piezas debe ser mayor a 0.");
         }
         this.cantidadPiezas = cantidadPiezas;
     }
