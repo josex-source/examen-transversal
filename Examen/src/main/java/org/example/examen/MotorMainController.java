@@ -3,7 +3,7 @@ package org.example.examen;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 
-public class HelloController {
+public class MotorMainController {
     @FXML
     private Label welcomeText;
 

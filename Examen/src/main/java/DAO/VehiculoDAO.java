@@ -1,6 +1,7 @@
 package DAO;
 
 //import Conexion.ConexionDB;
+import Conexion.ConexionDB;
 import Model.Auto;
 import Model.Camion;
 import Model.Motocicleta;
