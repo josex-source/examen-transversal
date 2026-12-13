@@ -11,9 +11,9 @@ import java.net.URL;
 public class MotorApp extends Application {
     @Override
     public void start(Stage stage) throws IOException {
-        URL fxmlUrl = MotorApp.class.getResource("/org/example/examen/hello-view.fxml");
+        URL fxmlUrl = MotorApp.class.getResource("/org/example/examen/MotorSur-view.fxml");
         if (fxmlUrl == null) {
-            throw new IllegalStateException("No se encontró el archivo FXML en /org/example/examen/hello-view.fxml");
+            throw new IllegalStateException("No se encontró el archivo FXML en /org/example/examen/MotorSur-view.fxml");
         }
 
         FXMLLoader fxmlLoader = new FXMLLoader(fxmlUrl);
