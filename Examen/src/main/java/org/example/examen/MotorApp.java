@@ -6,13 +6,19 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.net.URL;
 
 public class MotorApp extends Application {
     @Override
     public void start(Stage stage) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(MotorApp.class.getResource("MotorSur-view.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 320, 240);
-        stage.setTitle("Hello!");
+        URL fxmlUrl = MotorApp.class.getResource("/org/example/examen/hello-view.fxml");
+        if (fxmlUrl == null) {
+            throw new IllegalStateException("No se encontró el archivo FXML en /org/example/examen/hello-view.fxml");
+        }
+
+        FXMLLoader fxmlLoader = new FXMLLoader(fxmlUrl);
+        Scene scene = new Scene(fxmlLoader.load());
+        stage.setTitle("MotorSur - Gestión de Taller");
         stage.setScene(scene);
         stage.show();
     }
