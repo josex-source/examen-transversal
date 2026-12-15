@@ -37,3 +37,30 @@ build/
 
 ### Mac OS ###
 .DS_Store
+# Compilación y Maven
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.log
+
+# IntelliJ IDEA y editores
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.DS_Store
+
+# Archivos sensibles del Wallet de Oracle
+cwallet.sso
+ewallet.p12
+ewallet.pem
+keystore.jks
+truststore.jks
+ojdbc.properties
+sqlnet.ora
+tnsnames.ora
+README
+Wallet_*.zip
