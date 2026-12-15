@@ -2,6 +2,7 @@ module org.example.examen {
     requires javafx.controls;
     requires javafx.fxml;
     requires java.sql;
+    requires com.oracle.database.jdbc;
 
     opens org.example.examen to javafx.fxml;
     opens Conexion to javafx.fxml;
